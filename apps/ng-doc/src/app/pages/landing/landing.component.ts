@@ -169,7 +169,7 @@ export class LandingComponent {
 
   protected readonly apiRows: LandingApiRow[] = [
     { name: 'NgDocCodeComponent', kind: 'Component', hue: 'brand' },
-    { name: 'NgDocThemeService', kind: 'Injectable', hue: 'violet' },
+    { name: 'NgDocThemeService', kind: 'Service', hue: 'violet' },
     { name: 'NgDocSidebarComponent', kind: 'Component', hue: 'brand' },
     { name: 'provideNgDocApp', kind: 'Function', hue: 'green' },
     { name: 'NgDocCustomNavbarDirective', kind: 'Directive', hue: 'brand' },

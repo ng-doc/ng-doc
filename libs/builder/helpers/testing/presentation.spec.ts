@@ -627,6 +627,38 @@ describe('presentation', () => {
       expect(typeAliasPresentation(declaration)).toBe(formatCode(`type Test = string | number;`));
     });
 
+    it('should keep the comments of every union member', () => {
+      const sourceFile: SourceFile = project.createSourceFile(
+        'code.ts',
+        `
+				type Test =
+					/** The first comment */
+					| 'FIRST'
+					/** The second comment */
+					| 'SECOND'
+					/** The third comment */
+					| 'THIRD';
+			`,
+      );
+      const declaration: TypeAliasDeclaration = sourceFile.getTypeAliasOrThrow('Test');
+      const presentation = typeAliasPresentation(declaration);
+
+      expect(presentation).toBe(
+        formatCode(
+          [
+            'type Test =',
+            '  /** The first comment */',
+            "  | 'FIRST'",
+            '  /** The second comment */',
+            "  | 'SECOND'",
+            '  /** The third comment */',
+            "  | 'THIRD';",
+          ].join('\n'),
+        ),
+      );
+      expect(presentation).toContain('/** The first comment */');
+    });
+
     it('should display intersection types', () => {
       const sourceFile: SourceFile = project.createSourceFile(
         'code.ts',

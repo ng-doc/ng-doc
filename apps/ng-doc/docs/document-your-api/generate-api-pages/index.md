@@ -160,8 +160,8 @@ You can have more than one `ng-doc.api.ts`, for example one per library. Give ea
 
 ## Customize
 
-The chips of `@Component`, `@Directive`, `@Injectable`, `@Pipe`, `@NgModule`, `@Input` and
-`@Output`, and of signal inputs and outputs, take their hue from a variable:
+The chips of `@Component`, `@Directive`, `@Injectable`, `@Service`, `@Pipe`, `@NgModule`,
+`@Input` and `@Output`, and of signal inputs and outputs, take their hue from a variable:
 
 ```css name="styles.css"
 :root {
@@ -175,6 +175,7 @@ The chips of `@Component`, `@Directive`, `@Injectable`, `@Pipe`, `@NgModule`, `@
 | `--ng-doc-component-decorator-background`  | `--ng-doc-hue-brand`  |
 | `--ng-doc-directive-decorator-background`  | `--ng-doc-hue-brand`  |
 | `--ng-doc-injectable-decorator-background` | `--ng-doc-hue-violet` |
+| `--ng-doc-service-decorator-background`    | `--ng-doc-hue-violet` |
 | `--ng-doc-pipe-decorator-background`       | `--ng-doc-hue-brand`  |
 | `--ng-doc-ng-module-decorator-background`  | `--ng-doc-hue-brand`  |
 | `--ng-doc-input-decorator-background`      | `--ng-doc-hue-brand`  |

@@ -10,8 +10,11 @@ export function displayType(
   node: Node,
   typeFormatFlags: TypeFormatFlags = TypeFormatFlags.NoTruncation,
 ): string {
+  // A comment written between `=` and the type (the doc comment of a union's first member, for
+  // example) is the type node's leading trivia, which `getText()` skips. The full text keeps it,
+  // as the node's own text already keeps the comments of the later members.
   return Node.isTypeAliasDeclaration(node)
-    ? node.getTypeNodeOrThrow().getText(undefined)
+    ? node.getTypeNodeOrThrow().getFullText().trim()
     : formatType(node.getType(), typeFormatFlags);
 }
 
