@@ -113,6 +113,7 @@ const UNREAD: Record<string, string> = {
   '--ng-doc-output-decorator-color': TEXT_ON_SOLID_FILL,
   '--ng-doc-pipe-decorator-color': TEXT_ON_SOLID_FILL,
   '--ng-doc-selector-color': TEXT_ON_SOLID_FILL,
+  '--ng-doc-service-decorator-color': TEXT_ON_SOLID_FILL,
   '--ng-doc-set-color': TEXT_ON_SOLID_FILL,
   '--ng-doc-string-color': TEXT_ON_SOLID_FILL,
   '--ng-doc-type-alias-color': TEXT_ON_SOLID_FILL,

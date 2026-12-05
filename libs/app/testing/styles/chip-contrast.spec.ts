@@ -25,6 +25,7 @@ const HUES = [
   '--ng-doc-type-alias-background',
   '--ng-doc-component-decorator-background',
   '--ng-doc-injectable-decorator-background',
+  '--ng-doc-service-decorator-background',
   '--ng-doc-string-background',
   '--ng-doc-number-background',
   '--ng-doc-boolean-background',
