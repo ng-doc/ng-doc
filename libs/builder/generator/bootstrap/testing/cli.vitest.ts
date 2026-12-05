@@ -491,9 +491,9 @@ describe('standalone generator CLI', () => {
 
   it('receives a real Parcel filesystem event and ignores its generated roots', async () => {
     const placeholder = new ControlledSource();
-    let calls = 0;
+    const changed: string[][] = [];
     const base = scriptedRuntime((request, options) => {
-      calls += 1;
+      changed.push(request.changes.map((change) => change.path));
       return success(options, request);
     }, placeholder);
     const runtime: GeneratorCliRuntime = {
@@ -508,13 +508,23 @@ describe('standalone generator CLI', () => {
       capture.io,
       controller.signal,
     );
-    await waitFor(() => calls >= 2 && capture.stdout.includes('"status":"success","generation":2'));
-    fs.writeFileSync(path.join(root, 'native-change.md'), 'changed');
-    await waitFor(() => calls >= 3 && capture.stdout.includes('"status":"success","generation":3'));
-    const observed = calls;
+    await waitFor(
+      () => changed.length >= 2 && capture.stdout.includes('"status":"success","generation":2'),
+    );
+    landByRename(root, 'native-change.md', 'changed');
+    await waitFor(() => capture.stdout.includes('"status":"success","generation":3'));
+    // A write to a generated root must never start a generation. A later watched edit is the
+    // barrier instead of a quiet period: the watcher reports events in order, so had the ignored
+    // write been reported, it would show in a generation before the edit's or in the edit's own.
     fs.writeFileSync(path.join(root, '.ng-doc/docs/generated-loop.txt'), 'ignored');
-    await new Promise<void>((resolve) => setTimeout(resolve, 50));
-    expect(calls).toBe(observed);
+    landByRename(root, 'after-generated-write.md', 'barrier');
+    await waitFor(() => capture.stdout.includes('"status":"success","generation":4'));
+    expect(changed).toEqual([
+      [],
+      [],
+      [path.join(root, 'native-change.md')],
+      [path.join(root, 'after-generated-write.md')],
+    ]);
     controller.abort({ exitCode: 130 });
     expect(await running).toBe(130);
   });
@@ -925,6 +935,22 @@ async function waitFor(predicate: () => boolean): Promise<void> {
     if (Date.now() > deadline) throw new Error('Timed out waiting for CLI state');
     await new Promise<void>((resolve) => setImmediate(resolve));
   }
+}
+
+/**
+ * Writes a watched file with one rename, so the native watcher reports it as one event. A write in
+ * place can reach the watcher as two batches, each its own generation: `@parcel/watcher` hands the
+ * first event after a quiet period over at once and later ones 50 ms after, so the `create` of
+ * `open` and the `update` of `write` split when the writer is preempted between the two syscalls.
+ * The file is staged beside the watched root, on the same volume, so the rename is atomic.
+ * @param root The watched root.
+ * @param name The file name below the root.
+ * @param text The file's content.
+ */
+function landByRename(root: string, name: string, text: string): void {
+  const staged = path.join(path.dirname(root), `.${path.basename(root)}-${name}.tmp`);
+  fs.writeFileSync(staged, text);
+  fs.renameSync(staged, path.join(root, name));
 }
 
 /** Prefix for spawned `-e` programs: exit once reparented, i.e. when the test worker is gone. */
