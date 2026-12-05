@@ -964,6 +964,7 @@
     "libs/app/styles/variables.scss :: :root :: --ng-doc-boolean-background",
     "libs/app/styles/variables.scss :: :root :: --ng-doc-class-background",
     "libs/app/styles/variables.scss :: :root :: --ng-doc-injectable-decorator-background",
+    "libs/app/styles/variables.scss :: :root :: --ng-doc-service-decorator-background",
     "libs/app/styles/variables.scss :: :root :: --ng-doc-syntax-keyword",
     "libs/ui-kit/styles/tokens.scss :: :root :: --ng-doc-hue-violet-chip",
     "libs/ui-kit/styles/tokens.scss :: :root :: --ng-doc-hue-violet-strong"
@@ -1301,6 +1302,7 @@
     "libs/app/styles/variables.scss :: :root :: --ng-doc-protected-color",
     "libs/app/styles/variables.scss :: :root :: --ng-doc-readonly-color",
     "libs/app/styles/variables.scss :: :root :: --ng-doc-selector-color",
+    "libs/app/styles/variables.scss :: :root :: --ng-doc-service-decorator-color",
     "libs/app/styles/variables.scss :: :root :: --ng-doc-set-color",
     "libs/app/styles/variables.scss :: :root :: --ng-doc-static-color",
     "libs/app/styles/variables.scss :: :root :: --ng-doc-string-color",
@@ -1727,6 +1729,12 @@
     "libs/app/components/api-list/api-list.component.scss :: .ng-doc-api-list-dot[data-ng-doc-kind=ng-doc-tag-selector] :: --_hue",
     "libs/app/components/kind-icon/kind-icon.component.scss :: :host[data-ng-doc-type=declaration][data-ng-doc-kind=ng-doc-tag-selector] :: --ng-doc-kind-icon-background",
     "libs/app/styles/parts/tags.scss :: .ng-doc-tag[data-content=ng-doc-tag-selector] :: --ng-doc-css-tag-background"
+  ],
+  "--ng-doc-service-decorator-background": [
+    "libs/app/components/api-list/api-list.component.scss :: .ng-doc-api-list-dot[data-ng-doc-kind=Service] :: --_hue",
+    "libs/app/components/kind-icon/kind-icon.component.scss :: :host[data-ng-doc-type=declaration][data-ng-doc-kind=Service] :: --ng-doc-kind-icon-background",
+    "libs/app/styles/parts/decorators.scss :: .ng-doc-decorators-group code[data-ng-doc-decorator=Service] :: --_hue",
+    "libs/app/styles/parts/tags.scss :: .ng-doc-tag[data-content=Service] :: --ng-doc-css-tag-background"
   ],
   "--ng-doc-set-background": [
     "libs/app/styles/parts/modifiers.scss :: .ng-doc-modifier[data-content=set] :: --_ring"

@@ -428,6 +428,12 @@
     "--ng-doc-selector-color": {
       "group": "api-kind"
     },
+    "--ng-doc-service-decorator-background": {
+      "group": "api-decorator"
+    },
+    "--ng-doc-service-decorator-color": {
+      "group": "api-decorator"
+    },
     "--ng-doc-set-background": {
       "group": "api-modifier"
     },

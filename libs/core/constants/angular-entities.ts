@@ -3,5 +3,6 @@ export const NgDocAngularEntities = [
 	'Directive',
 	'Pipe',
 	'Injectable',
+	'Service',
 	'NgModule',
 ] as const;

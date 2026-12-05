@@ -37,6 +37,10 @@ $entities: (
 		background: var(--ng-doc-injectable-decorator-background),
 		color: var(--ng-doc-injectable-decorator-color),
 	),
+	'Service': (
+		background: var(--ng-doc-service-decorator-background),
+		color: var(--ng-doc-service-decorator-color),
+	),
 	'Pipe': (
 		background: var(--ng-doc-pipe-decorator-background),
 		color: var(--ng-doc-pipe-decorator-color),

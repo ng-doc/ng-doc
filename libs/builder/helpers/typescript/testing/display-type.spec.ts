@@ -347,6 +347,39 @@ describe('displayType', () => {
 
       expect(displayType(declaration)).toBe(`'value1' | 'value2'`);
     });
+
+    it('should keep the comment of the first union member', () => {
+      const sourceFile: SourceFile = project.createSourceFile(
+        'class.ts',
+        [
+          'type Test =',
+          '  /** The first comment */',
+          "  | 'FIRST'",
+          '  /** The second comment */',
+          "  | 'SECOND';",
+        ].join('\n'),
+      );
+      const declaration: TypeAliasDeclaration = sourceFile.getTypeAliasOrThrow('Test');
+
+      expect(displayType(declaration)).toBe(
+        [
+          '/** The first comment */',
+          "  | 'FIRST'",
+          '  /** The second comment */',
+          "  | 'SECOND'",
+        ].join('\n'),
+      );
+    });
+
+    it('should keep a comment written right after the equals sign', () => {
+      const sourceFile: SourceFile = project.createSourceFile(
+        'class.ts',
+        ['type Test = // note', '  string;'].join('\n'),
+      );
+      const declaration: TypeAliasDeclaration = sourceFile.getTypeAliasOrThrow('Test');
+
+      expect(displayType(declaration)).toBe(['// note', '  string'].join('\n'));
+    });
   });
 
   describe('Enum', () => {
