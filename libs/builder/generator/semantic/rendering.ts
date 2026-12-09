@@ -18,6 +18,7 @@ import { stringifyEntities } from '../../../utils/html/stringify-entities';
 import { extractSelectors } from '../../helpers/extract-selectors';
 import { filterUselessMembers } from '../../helpers/filter-useless-members';
 import { getDeclarationType } from '../../helpers/get-declaration-type';
+import { getKindType } from '../../helpers/get-kind-type';
 import { noEmpty } from '../../helpers/no-empty';
 import * as presentation from '../../helpers/presentation';
 import { removeLinesFromCode } from '../../helpers/remove-lines-from-code';
@@ -304,6 +305,7 @@ export function renderApiTemplate(
     extractSelectors,
     filterUselessMembers,
     getDeclarationType,
+    getKindType,
     apiDeclaration,
     signalMember,
     noEmpty,

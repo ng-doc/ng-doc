@@ -31,6 +31,7 @@ export {
   getJsDocParam,
   getJsDocTag,
   getJsDocTags,
+  getKindType,
   getMemberParent,
   getMethodChain,
   getOverriddenMember,

@@ -23,7 +23,7 @@
         {%- set extends = [] %}
         {%- set implements = [] %}
     {%- endif %}
-    {%- set declarationType = declaration | getDeclarationType %}
+    {%- set declarationType = declaration | getKindType %}
     {%- set rail = variant == 'rail' %}
     {%- if rail or decorators.length or selectors.length or typeParameters.length or extends.length or implements.length %}
         {#- The content copy indexes what the per-section layout did (the selectors); the rail copy is
