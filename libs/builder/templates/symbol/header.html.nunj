@@ -7,7 +7,7 @@
 {% import "helpers/declaration-modifiers.html.nunj" as modifiersMacro %}
 
 <div class="ng-doc-page-tags">
-    {% set declarationType = declaration | getDeclarationType %}
+    {% set declarationType = declaration | getKindType %}
 
     {{ tagMacro.render(scope.name, "ng-doc-scope") }}
     <span class="ng-doc-inline-delimiter" indexable="false">/</span>

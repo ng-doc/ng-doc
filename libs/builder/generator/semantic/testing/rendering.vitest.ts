@@ -167,6 +167,16 @@ test('member badges print the whole modifier and the kind chip names a type alia
         scope: { name: '@scope/lib' },
       }),
     ).toMatch(/data-content="Class">Class</);
+    const services = project.createSourceFile(
+      'services.ts',
+      'function Service(): any { return () => undefined; }\n@Service() export class Api {}',
+    );
+    expect(
+      render('parts/page-tags.html.nunj', {
+        declaration: services.getClassOrThrow('Api'),
+        scope: { name: '@scope/lib' },
+      }),
+    ).toMatch(/data-content="Service">Service</);
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
@@ -249,7 +259,7 @@ test('the symbol view renders one filterable members table with the per-section 
   const page = render('symbol/page.html.nunj', widget);
   const header = render('symbol/header.html.nunj', widget);
 
-  expect(header).toMatch(/data-content="Class">Class</);
+  expect(header).toMatch(/data-content="Component">Component</);
   expect(header).toContain('<h1');
   expect(header).not.toContain('ng-doc-api-table');
   expect(page).toContain('<ng-doc-members>');
