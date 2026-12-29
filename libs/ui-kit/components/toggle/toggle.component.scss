@@ -23,6 +23,15 @@
 		}
 	}
 
+	// Keyboard focus only: a mouse click leaves no ring.
+	&:focus-visible {
+		outline: none;
+
+		.ng-doc-toggle-wrapper {
+			box-shadow: var(--ng-doc-focus-ring);
+		}
+	}
+
 	&[data-checked='true'] {
 		.ng-doc-toggle-wrapper {
 			background-color: var(--ng-doc-primary);

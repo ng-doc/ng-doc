@@ -30,6 +30,12 @@ const RINGS: Array<[string, string, string, string]> = [
     '.ng-doc-input-container:has(.ng-doc-input:focus-visible)',
     'var(--ng-doc-focus-ring)',
   ],
+  [
+    'toggle (the track shows the ring of its host)',
+    'libs/ui-kit/components/toggle/toggle.component.scss',
+    ':focus-visible .ng-doc-toggle-wrapper',
+    'var(--ng-doc-focus-ring)',
+  ],
 ];
 
 describe('keyboard focus rings', () => {

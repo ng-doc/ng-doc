@@ -26,9 +26,13 @@ import { filter, last, map, pairwise, startWith, switchMap, takeUntil, tap } fro
   styleUrls: ['./toggle.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    role: 'switch',
+    '[attr.tabindex]': 'disabled ? null : 0',
     '[attr.data-ng-doc-dragging]': 'dragging()',
     '[attr.data-checked]': 'checked()',
     '[attr.data-disabled]': 'disabled',
+    '(keydown.space)': 'onWrapperClick(); $event.preventDefault()',
+    '(blur)': 'touch()',
   },
 })
 export class NgDocToggleComponent<T> extends DIStateControl<T> implements ControlValueAccessor {

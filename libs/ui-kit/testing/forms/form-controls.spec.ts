@@ -287,6 +287,67 @@ describeChangeDetection('ui-kit form controls', ({ providers }: ChangeDetectionC
     });
   });
 
+  describe('ng-doc-toggle keyboard access', () => {
+    const pressSpace = (toggle: HTMLElement): KeyboardEvent => {
+      const event = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+
+      toggle.dispatchEvent(event);
+
+      return event;
+    };
+
+    it('is a switch in the tab order', async () => {
+      const toggle: HTMLElement = query(await render(ToggleNgModelHostComponent), 'ng-doc-toggle');
+
+      expect(toggle.getAttribute('role')).toBe('switch');
+      expect(toggle.getAttribute('aria-checked')).toBe('false');
+      expect(toggle.tabIndex).toBe(0);
+    });
+
+    it('toggles with Space and does not scroll the page', async () => {
+      const fixture = await render(ToggleNgModelHostComponent);
+      const toggle: HTMLElement = query(fixture, 'ng-doc-toggle');
+
+      expect(pressSpace(toggle).defaultPrevented).toBe(true);
+      await settle(fixture);
+
+      expect(fixture.componentInstance.value()).toBe(true);
+      expect(toggle.getAttribute('aria-checked')).toBe('true');
+
+      pressSpace(toggle);
+      await settle(fixture);
+
+      expect(fixture.componentInstance.value()).toBe(false);
+    });
+
+    it('leaves the tab order and ignores Space while disabled', async () => {
+      const fixture = await render(ToggleReactiveHostComponent);
+      const { control } = fixture.componentInstance;
+      const toggle: HTMLElement = query(fixture, 'ng-doc-toggle');
+
+      control.disable();
+      await settle(fixture);
+
+      const value = control.value;
+
+      pressSpace(toggle);
+      await settle(fixture);
+
+      expect(toggle.hasAttribute('tabindex')).toBe(false);
+      expect(control.value).toBe(value);
+    });
+
+    it('marks its form control as touched when focus leaves it', async () => {
+      const fixture = await render(ToggleReactiveHostComponent);
+
+      expect(fixture.componentInstance.control.touched).toBe(false);
+
+      query(fixture, 'ng-doc-toggle').dispatchEvent(new FocusEvent('blur'));
+
+      expect(fixture.componentInstance.control.touched).toBe(true);
+    });
+  });
+
   describe('ng-doc-checkbox', () => {
     it('reflects and updates an ngModel value through the native input', async () => {
       const fixture = await render(CheckboxNgModelHostComponent);
