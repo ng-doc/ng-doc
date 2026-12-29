@@ -690,7 +690,8 @@
     "libs/ui-kit/components/button/button.component.scss :: :host:focus-visible",
     "libs/ui-kit/components/checkbox/checkbox.component.scss :: .ng-doc-checkbox:has(input:focus-visible)",
     "libs/ui-kit/components/input-wrapper/input-wrapper.component.scss :: :host .ng-doc-input-container:has(.ng-doc-input:focus-visible)",
-    "libs/ui-kit/components/tab-group/tab-group.component.scss :: :host .ng-doc-tab:focus-visible"
+    "libs/ui-kit/components/tab-group/tab-group.component.scss :: :host .ng-doc-tab:focus-visible",
+    "libs/ui-kit/components/toggle/toggle.component.scss :: :host:focus-visible .ng-doc-toggle-wrapper"
   ],
   "--ng-doc-focus-ring-color": [
     "libs/ui-kit/components/pane/pane.component.scss :: :host .ng-doc-pane-resizer:focus-visible",
